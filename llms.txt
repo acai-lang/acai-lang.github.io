@@ -1,0 +1,12 @@
+# Acai Programming Language
+
+> Acai is a human-friendly programming language developed by DeepIgnite, designed to be simple, readable, and approachable for developers of all skill levels.
+
+## Overview & Philosophy
+Acai prioritizes natural syntax, low friction, and clean readability. It is designed to minimize boilerplate code while remaining expressive and functional.
+
+## Syntax & Examples
+
+### Hello World
+```acai
+print("Hello, World!")
