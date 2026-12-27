@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8f3">
+    <meta name="description" content="Download Acai, the Acai programming language. Find the latest builds and release notes for Windows, macOS, and Linux.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Download Acai — Acai programming language</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#downloads">Downloads</a>
+        <a href="https://github.com/acai-lang/acai-language" target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> THE OFFICIAL ACAI DOWNLOADS</p>
+          <h1 id="hero-title">A fresh start<br>for your <span>next idea.</span></h1>
+          <p class="hero-description">Get the Acai programming language for your platform. Choose a build below and start making something.</p>
+          <a class="text-link" href="#all-releases">Browse all releases <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="latest-card" aria-label="Latest release">
+          <div class="card-topline"><span>THE LATEST RELEASE</span><span class="release-indicator"><span></span> LIVE</span></div>
+          <div id="latest-release" class="latest-content" aria-live="polite">
+            <span class="loading-line"></span>
+            <span class="loading-line short"></span>
+            <span class="loading-caption">Checking GitHub releases…</span>
+          </div>
+          <a id="latest-notes" class="latest-footer" href="https://github.com/acai-lang/acai-language/releases" target="_blank" rel="noreferrer">
+            View release details <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </section>
+
+      <section id="downloads" class="downloads-section" aria-labelledby="downloads-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK YOUR PLATFORM</p>
+            <h2 id="downloads-title">Get Acai</h2>
+          </div>
+          <span class="section-note">Builds are served directly from GitHub Releases.</span>
+        </div>
+        <div id="platform-downloads" class="platform-grid" aria-live="polite">
+          <div class="platform-card skeleton-card"></div>
+          <div class="platform-card skeleton-card"></div>
+          <div class="platform-card skeleton-card"></div>
+        </div>
+        <p id="download-error" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <section id="all-releases" class="releases-section" aria-labelledby="releases-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE RELEASE ARCHIVE</p>
+            <h2 id="releases-title">Every version, all in one place.</h2>
+          </div>
+          <a class="text-link archive-link" href="https://github.com/acai-lang/acai-language/releases" target="_blank" rel="noreferrer">
+            GitHub releases <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div id="release-list" class="release-list" aria-live="polite">
+          <div class="release-skeleton"></div>
+          <div class="release-skeleton"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+      </a>
+      <p>Made for curious minds. <a href="https://github.com/acai-lang/acai-language" target="_blank" rel="noreferrer">Open source on GitHub <span aria-hidden="true">↗</span></a></p>
+    </footer>
+  </body>
+</html>

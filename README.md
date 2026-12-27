@@ -1,14 +1,14 @@
-# Acai Official Website
+# Acai Downloads
 
-This repository contains the source code for the official homepage of the **Acai** programming language. 
+The official Acai programming language download page, published with GitHub Pages at [acai-lang.github.io](https://acai-lang.github.io).
 
-The live production site is deployed automatically via GitHub Pages and can be accessed at **[acai-lang.github.io](https://acai-lang.github.io)**.
+The site is a dependency-free static page. It reads the public GitHub Releases API for `acai-lang/acai-language` and displays the newest available build for each platform alongside every release asset. Releases update automatically; no generated download list needs to be maintained.
 
-## Repository Purpose
-* Hosts the primary landing page, documentation links, and compiler download shortcuts.
-* Managed directly by the core development team.
+## Local preview
 
-## Core Resources
-* **Source Code Repository:** [https://github.com/Acai-Language/acai-language](https://github.com/acai-lang/acai-language)
-* **Downloads:** [Click here to download Releases](https://github.com/acai-lang/acai-language/releases)
-* **Reddit Community:** [r/AcaiLanguage](https://reddit.com/r/AcaiLanguage)
+Open `index.html` in a browser or serve this directory with any static web server. The page needs an internet connection to fetch release information from GitHub.
+
+## Project links
+
+- [Acai language source and releases](https://github.com/acai-lang/acai-language)
+- [Acai community on Reddit](https://reddit.com/r/AcaiLanguage)
