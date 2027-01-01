@@ -1,0 +1,75 @@
+{
+  "repository": "acai-lang/acai-language",
+  "categories": [
+    {
+      "name": "Announcements",
+      "slug": "announcements",
+      "emoji": ":mega:",
+      "description": "Updates from maintainers"
+    },
+    {
+      "name": "General",
+      "slug": "general",
+      "emoji": ":speech_balloon:",
+      "description": "Chat about anything and everything here"
+    },
+    {
+      "name": "Ideas",
+      "slug": "ideas",
+      "emoji": ":bulb:",
+      "description": "Share ideas for new features"
+    },
+    {
+      "name": "Polls",
+      "slug": "polls",
+      "emoji": ":ballot_box:",
+      "description": "Take a vote from the community"
+    },
+    {
+      "name": "Q&A",
+      "slug": "q-a",
+      "emoji": ":pray:",
+      "description": "Ask the community for help"
+    },
+    {
+      "name": "Show and tell",
+      "slug": "show-and-tell",
+      "emoji": ":raised_hands:",
+      "description": "Show off something you've made"
+    }
+  ],
+  "discussions": [
+    {
+      "number": 2,
+      "title": "v1.0.0 Releasing Soon",
+      "url": "https://github.com/orgs/acai-lang/discussions/2",
+      "bodyText": "Hey Programmers,\nGet ready for the major update of Acai Programming Language.\nUpdates:\n\nMigrated the language runtime to a compiled architecture.\nFixed updater for downloading the newest version of Acai directly in command line.\nRemoved the PDB file to reduce download and installation size.\nEnabled comments which starts with '#' or '/* ..... */'.\nFixed minor bugs.\nDiscontinued official macOS builds going forward, if you rely on macOS binaries, please leave a comment in this discussion to request them.\nAdded a bug report feature to send reports directly on command line (acai bugreport).\nIntegrated TinyCC for building executables.\n\nLATEST RELEASE Coming Soon",
+      "createdAt": "2026-12-27T08:30:07Z",
+      "updatedAt": "2026-12-27T09:07:09Z",
+      "author": "as-designer",
+      "category": {
+        "name": "Announcements",
+        "slug": "announcements",
+        "emoji": ":mega:"
+      },
+      "commentsCount": 0,
+      "answerChosen": false
+    },
+    {
+      "number": 1,
+      "title": "Good News: Language Published",
+      "url": "https://github.com/orgs/acai-lang/discussions/1",
+      "bodyText": "Yay, our language is finally created and we have published the downloadable file for macOS, windows and linux on the GitHub repository. Also follow our GitHub Organization to get the latest news, help and Q&As early.\n\nAs the first release, there might be bugs which will be improved in upcoming updates.",
+      "createdAt": "2026-06-17T08:18:29Z",
+      "updatedAt": "2026-06-17T08:18:29Z",
+      "author": "as-designer",
+      "category": {
+        "name": "Announcements",
+        "slug": "announcements",
+        "emoji": ":mega:"
+      },
+      "commentsCount": 0,
+      "answerChosen": false
+    }
+  ]
+}

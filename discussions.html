@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8f3">
+    <meta name="description" content="Browse Acai programming language community discussions by category. Join the conversation on GitHub.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Community discussions — Acai</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="discussions.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#downloads">Downloads</a>
+        <a href="discussions.html" aria-current="page">Discussions</a>
+        <a href="https://github.com/acai-lang/acai-language" target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="community-main">
+      <section class="community-hero" aria-labelledby="community-title">
+        <div>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> THE ACAI COMMUNITY</p>
+          <h1 id="community-title">Good things<br>grow <span>together.</span></h1>
+          <p class="hero-description">Questions, ideas, and things you’ve made with Acai. Find your conversation, then join in on GitHub.</p>
+        </div>
+        <a class="community-cta" href="https://github.com/orgs/acai-lang/discussions" target="_blank" rel="noreferrer">
+          Start a discussion <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section class="community-section" aria-labelledby="discussion-list-title">
+        <div class="section-heading community-heading">
+          <div>
+            <p class="eyebrow">FROM THE COMMUNITY</p>
+            <h2 id="discussion-list-title">Discussions</h2>
+          </div>
+          <span id="discussion-count" class="section-note" aria-live="polite">Loading discussions…</span>
+        </div>
+        <div id="category-filters" class="category-filters" aria-label="Filter discussions by category" role="group"></div>
+        <div id="discussion-list" class="discussion-list" aria-live="polite" aria-busy="true">
+          <div class="discussion-skeleton"></div>
+          <div class="discussion-skeleton"></div>
+        </div>
+        <p id="discussion-error" class="error-message" role="alert" hidden></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+      </a>
+      <p>Made for curious minds. <a href="https://github.com/orgs/acai-lang/discussions" target="_blank" rel="noreferrer">Join the conversation <span aria-hidden="true">↗</span></a></p>
+    </footer>
+  </body>
+</html>
