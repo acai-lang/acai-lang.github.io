@@ -1,4 +1,4 @@
-name: Update discussions feed
+name: Update community content
 
 on:
   schedule:
@@ -8,13 +8,14 @@ on:
     branches: [main]
     paths-ignore:
       - discussions.json
+      - documentation.json
       - .github/workflows/update-discussions.yml
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-discussions-feed
+  group: update-community-content
   cancel-in-progress: false
 
 jobs:
@@ -23,18 +24,20 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Refresh public discussions
-        run: python3 scripts/update_discussions.py
+      - name: Refresh discussions and documentation
+        run: |
+          python3 scripts/update_discussions.py
+          python3 scripts/update_documentation.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit feed updates
+      - name: Commit content updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- discussions.json; then
-            echo "Discussion feed is unchanged."
+          if git diff --quiet -- discussions.json documentation.json; then
+            echo "Community content is unchanged."
           else
-            git add discussions.json
-            git commit -m "Update Acai discussions feed"
+            git add discussions.json documentation.json
+            git commit -m "Update Acai community content"
             git push
           fi

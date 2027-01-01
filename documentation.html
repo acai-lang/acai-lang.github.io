@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8f3">
+    <meta name="description" content="Browse and read the Acai programming language documentation in your browser.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Documentation — Acai</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="documentation.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#downloads">Downloads</a>
+        <a href="discussions.html">Discussions</a>
+        <a href="documentation.html" aria-current="page">Docs</a>
+        <a href="https://github.com/acai-lang/acai-language" target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="documentation-main">
+      <section class="docs-intro" aria-labelledby="docs-title">
+        <div>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> THE ACAI HANDBOOK</p>
+          <h1 id="docs-title">Learn Acai,<br><span>one page at a time.</span></h1>
+        </div>
+        <a id="docs-source" class="text-link" href="https://github.com/acai-lang/acai-language/tree/main/docs" target="_blank" rel="noreferrer">
+          Docs on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section class="docs-layout" aria-label="Documentation browser">
+        <aside class="docs-sidebar" aria-label="Documentation navigation">
+          <label class="docs-search-label" for="docs-search">FIND A TOPIC</label>
+          <input id="docs-search" class="docs-search" type="search" placeholder="Search docs…" autocomplete="off">
+          <p id="docs-count" class="docs-count" aria-live="polite">Loading documentation…</p>
+          <nav id="docs-nav" class="docs-nav" aria-label="Documentation categories"></nav>
+        </aside>
+        <article class="docs-reader" aria-live="polite" aria-busy="true">
+          <div id="docs-content">
+            <div class="docs-loading">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </article>
+      </section>
+      <p id="docs-error" class="error-message" role="alert" hidden></p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+      </a>
+      <p>Made for curious minds. <a href="https://github.com/acai-lang/acai-language/tree/main/docs" target="_blank" rel="noreferrer">Markdown sources on GitHub <span aria-hidden="true">↗</span></a></p>
+    </footer>
+  </body>
+</html>

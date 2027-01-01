@@ -1,0 +1,108 @@
+{
+  "repository": "acai-lang/acai-language",
+  "branch": "main",
+  "documents": [
+    {
+      "path": "docs/about.md",
+      "category": "overview",
+      "title": "About Acai",
+      "content": "# About Acai\n\nAcai 1.0.0 is a friendly programming language designed for readable scripts and beginner-friendly syntax.\n\n- No braces or semicolons.\n- Human-readable statements such as `show`, `set`, `if`, `repeat`, and `make`.\n- Variables, functions, classes, imports, strings, interpolation, and input.\n- An interpreter for immediate execution.\n- A native compiler backend for platform executables.\n- Automatic updates and GitHub bug-report preparation.\n\n## Useful links\n\n- [Home](main.md)\n- [Contents](contents.md)\n- [Tutorial](tutorial/introduction.md)\n- [Acai 1.0.0](whatsnew/1.0.0.md)\n"
+    },
+    {
+      "path": "docs/bugs.md",
+      "category": "overview",
+      "title": "Bug Reporting",
+      "content": "# Bug Reporting\n\nRun:\n\n```powershell\nacai bugreport\n```\n\nAcai asks for:\n\n1. A short issue title.\n2. A description of the problem.\n3. Optional local screenshot or proof file paths.\n\nAfter confirmation, Acai opens a prefilled GitHub issue form. Review the text, attach proof files in the browser, and submit the issue yourself.\n\n## Include useful details\n\n- The Acai version from `metadata/VERSION`.\n- The operating system and architecture.\n- The command or Acai source that reproduced the problem.\n- The exact error message.\n\nLocal proof file paths are not uploaded or included in the issue body.\n\n## Navigation\n\n- [Home](main.md)\n- [About Acai](about.md)\n- [Contents](contents.md)\n"
+    },
+    {
+      "path": "docs/contents.md",
+      "category": "overview",
+      "title": "Docs Contents",
+      "content": "# Docs Contents\n\nUse this page as a quick directory of the Acai documentation.\n\n## Main sections\n\n- [Home](main.md)\n- [About Acai](about.md)\n- [Updating Acai](installing/updating.md)\n- [Bug Reporting](bugs.md)\n\n## Tutorial\n\n- [Introduction](tutorial/introduction.md)\n- [Input / Output](tutorial/inputoutput.md)\n- [Control Flow](tutorial/controlflow.md)\n- [Variables and Data](tutorial/datastructure.md)\n- [Classes](tutorial/classes.md)\n- [Errors and Debugging](tutorial/errors.md)\n\n## Release information\n\n- [What's New](whatsnew/main.md)\n- [Acai 1.0.0](whatsnew/1.0.0.md)\n- [Changelog](whatsnew/changelog.md)\n- [Version 0.2.0-beta.1](whatsnew/0.2.0-beta.1.md)\n- [Version 0.1](whatsnew/0.1.md)\n- [Deprecations](deprecations/main.md)\n\nFeel free to open any page from this list. The docs are designed to be light and fast for web use.\n"
+    },
+    {
+      "path": "docs/deprecations/main.md",
+      "category": "deprecations",
+      "title": "Deprecations",
+      "content": "# Deprecations\n\nAcai 1.0.0 has no deprecated language syntax or commands.\n\nThe native compiler is an evolving backend and may support more features in future releases. Features marked as unsupported by the compiler are still available in the interpreter.\n\n## Navigation\n\n- [Home](../main.md)\n- [Changelog](../whatsnew/changelog.md)\n- [Acai 1.0.0](../whatsnew/1.0.0.md)\n"
+    },
+    {
+      "path": "docs/installing/updating.md",
+      "category": "installing",
+      "title": "Updating Acai",
+      "content": "# Updating Acai\n\nAcai 1.0.0 includes a standalone updater that exits Acai, downloads the selected package, and replaces the installed files after elevation/permission approval.\n\n## Update automatically\n\nRun:\n\n```powershell\nacai update\n```\n\nThe updater reads `metadata/VERSION` and normally stays on the current channel:\n\n- A beta version such as `1.0.0-beta.2` uses the beta channel.\n- A stable version uses the stable channel.\n\nTo override the inferred channel:\n\n```powershell\nacai update --channel stable\nacai update --channel beta\n```\n\n## If no update is available\n\nThe updater exits normally and Acai reports:\n\n```text\nAcai is already on the newest version (...)\n```\n\n## Download locations\n\nThe updater keeps temporary update files under:\n\n- Windows: `%LOCALAPPDATA%\\Acai\\update`\n- Linux: `~/.local/share/Acai/update`\n\nTemporary files are removed after a successful update.\n\n## Platform packages\n\nRelease assets use these names:\n\n- Windows: `acai-windows-x64.exe`\n- Linux: `acai-linux-x64.tar.gz`\n\nSome Windows/Linux updates require the same administrator or user approval step used by normal software installers.\n\n## Troubleshooting\n\n- Check that `metadata/VERSION` exists in the installed Acai directory.\n- Confirm the selected channel has a valid latest-version entry in the release matrix.\n- Keep the bundled `Acai.Updater` executable and its runtime files with Acai.\n\n## Navigation\n\n- [Home](../main.md)\n- [Acai 1.0.0](../whatsnew/1.0.0.md)\n- [Contents](../contents.md)\n"
+    },
+    {
+      "path": "docs/main.md",
+      "category": "overview",
+      "title": "Acai Documentation",
+      "content": "# Acai Documentation\n\n![Acai Logo](images/acai-logo.png)\n\nAcai 1.0.0 is a human-friendly programming language with an interpreter and native executable compiler.\n\n## Quick links\n\n- [Contents](contents.md)\n- [Tutorial](tutorial/introduction.md)\n- [Updating Acai](installing/updating.md)\n- [What's new in 1.0.0](whatsnew/1.0.0.md)\n- [Report a bug](bugs.md)\n\n## Start quickly\n\n```acai\nset name to \"Acai\"\nshow \"Hello {name}!\"\n```\n\nRun a script:\n\n```powershell\nacai demo/example.acai\n```\n\nCompile a native executable:\n\n```powershell\nacai compile demo/native-compiler.acai\n```\n\nCheck for updates:\n\n```powershell\nacai update\n```\n\n## Documentation search\n\nUse the [contents page](contents.md) to find a topic, or open a chapter directly:\n\n- [Introduction](tutorial/introduction.md)\n- [Control Flow](tutorial/controlflow.md)\n- [Input / Output](tutorial/inputoutput.md)\n- [Variables and Data](tutorial/datastructure.md)\n- [Classes](tutorial/classes.md)\n- [Errors and Debugging](tutorial/errors.md)\n- [Updating Acai](installing/updating.md)\n- [Bug Reporting](bugs.md)\n"
+    },
+    {
+      "path": "docs/tutorial/classes.md",
+      "category": "tutorial",
+      "title": "Classes",
+      "content": "# Classes\n\nClasses bundle constructor parameters and setup code.\n\n## Define a class\n\n```acai\nmake class Person (name, age = 0) then\n    set self.name to name\n    set self.age to age\n    show \"Created {self.name} age {self.age}\"\nend\n```\n\n## Create an instance\n\n```acai\nset person to call Person(\"John\", 28)\nshow person.name\nshow person.age\n```\n\nUse `self` inside class setup code to access the instance.\n\n![Class Overview](../images/class-overview.png)\n\n## Navigation\n\n- [Variables and Data](datastructure.md)\n- [Errors and Debugging](errors.md)\n"
+    },
+    {
+      "path": "docs/tutorial/controlflow.md",
+      "category": "tutorial",
+      "title": "Control Flow",
+      "content": "# Control Flow\n\nAcai supports readable conditional blocks and loops.\n\n## `if` and `else if`\n\n```acai\nset x to 5\nif x < 3 then\n    show \"x is less than 3\"\nelse if x == 5 then\n    show \"x equals five\"\nelse\n    show \"x is something else\"\nend\n```\n\n## `repeat` loops\n\n```acai\nset count to 0\nrepeat until count == 3 then\n    set count = count + 1\n    show \"Loop {count}\"\nend\n```\n\nA repeat loop can use `repeat while` or `repeat until`.\n\n## `for` loops\n\n```acai\nfor i from 1 to 5 then\n    show \"Number {i}\"\nend\n```\n\nUse `step` to change an increment:\n\n```acai\nfor i from 5 to 1 step -1 then\n    show i\nend\n```\n\nUse `continue` or `stop` inside loops when needed.\n\n## Navigation\n\n- [Input / Output](inputoutput.md)\n- [Variables and Data](datastructure.md)\n"
+    },
+    {
+      "path": "docs/tutorial/datastructure.md",
+      "category": "tutorial",
+      "title": "Variables and Data",
+      "content": "# Variables and Data\n\nAcai stores values in simple named variables.\n\n## Creating variables\n\n```acai\nset age to 32\nset greeting to \"Hello\"\nset total = 12 + 5\n```\n\n## Strings and numbers\n\n- `+` concatenates strings or adds numbers.\n- `-`, `*`, and `/` perform arithmetic.\n- `==`, `!=`, `<`, `<=`, `>`, and `>=` compare values.\n\n## Object-style data\n\nClasses create instances with properties:\n\n```acai\nset person to call Person(\"John\", 28)\nshow person.name\n```\n\n## Navigation\n\n- [Classes](classes.md)\n- [Errors and Debugging](errors.md)\n"
+    },
+    {
+      "path": "docs/tutorial/errors.md",
+      "category": "tutorial",
+      "title": "Errors and Debugging",
+      "content": "# Errors and Debugging\n\nAcai reports lexer, parser, and runtime errors in the console.\n\n## Common mistakes\n\n- A string or raw string missing its closing `\"`.\n- A block comment missing `*/`.\n- Missing `then` after `if`, `repeat`, or `for`.\n- Missing `end` for a block.\n- Using an undefined function or class.\n\n## Check syntax\n\n```powershell\nacai check demo/example.acai\n```\n\nThe `check` command performs a lightweight syntax and block check without executing the source.\n\n## Debug values\n\nUse `show` to inspect values:\n\n```acai\nset x to 1\nshow x\nif x == 1 then\n    show \"Yes\"\nend\n```\n\n## Navigation\n\n- [Control Flow](controlflow.md)\n- [About Acai](../about.md)\n"
+    },
+    {
+      "path": "docs/tutorial/inputoutput.md",
+      "category": "tutorial",
+      "title": "Input and Output",
+      "content": "# Input and Output\n\nUse `show` to print a value and `call input(...)` to read text.\n\n## Print values\n\n```acai\nshow \"Hello World!\"\nset name to \"Alice\"\nshow \"Welcome, {name}!\"\n```\n\n## Read input\n\n```acai\nset answer to call input(\"Favorite food? \")\nshow \"You answered: {answer}\"\n```\n\n## Strings\n\n- Normal strings support `{variable}` interpolation.\n- Raw strings use `r\"...\"` and do not interpolate.\n- Use `#` or `/* ... */` for comments outside strings.\n\n## Navigation\n\n- [Introduction](introduction.md)\n- [Control Flow](controlflow.md)\n"
+    },
+    {
+      "path": "docs/tutorial/introduction.md",
+      "category": "tutorial",
+      "title": "Introduction to Acai",
+      "content": "# Introduction to Acai\n\nAcai is a human-friendly language for scripts and small programs.\n\n## Acai syntax\n\nAcai uses readable keywords instead of braces or semicolons:\n\n```acai\nset name to \"Acai\"\nshow \"Hello {name}!\"\n```\n\nComments can use `#` or `/* ... */`:\n\n```acai\n# This line is ignored.\nset count to 3 /* inline block comment */\n```\n\n## Interpreter and compiler\n\n- Run a source file with the interpreter: `acai demo/example.acai`.\n- Compile supported source with: `acai compile demo/native-compiler.acai`.\n- Features unsupported by native compilation remain available through the interpreter.\n\n## Start with\n\n- [Control Flow](controlflow.md)\n- [Input / Output](inputoutput.md)\n- [Variables and Data](datastructure.md)\n- [Classes](classes.md)\n\n## Navigation\n\n- [Home](../main.md)\n- [Contents](../contents.md)\n"
+    },
+    {
+      "path": "docs/whatsnew/0.1.md",
+      "category": "whatsnew",
+      "title": "Version 0.1 — Historical release",
+      "content": "# Version 0.1 — Historical release\n\nAcai 0.1 introduced the basic readable scripting syntax.\n\n## Included features\n\n- Human-friendly variable assignment and printing.\n- `if`, `repeat`, and `for` control flow.\n- Functions and simple classes.\n- Imports using `use`.\n\nThis page is retained for release history. See [Acai 1.0.0](1.0.0.md) for current features.\n"
+    },
+    {
+      "path": "docs/whatsnew/0.2.0-beta.1.md",
+      "category": "whatsnew",
+      "title": "0.2.0-beta.1 — Beta release notes",
+      "content": "# 0.2.0-beta.1 — Beta release notes\n\nRelease date: 2026-08-17\n\nThis historical beta release introduced progress toward a standalone updater and native compilation workflow.\n\n## Beta highlights\n\n- Channel-based update preview.\n- Experimental staged patch handling.\n- Initial platform-aware installer/extractor work.\n- Initial native compiler backend.\n\nBeta installers and channel-specific behavior were preview features. For the current stable release, see [Acai 1.0.0](1.0.0.md).\n"
+    },
+    {
+      "path": "docs/whatsnew/1.0.0.md",
+      "category": "whatsnew",
+      "title": "Acai 1.0.0",
+      "content": "# Acai 1.0.0\n\nRelease date: 2026-12-28\n\n## Highlights\n\n- Execute `.acai` scripts with the Acai interpreter.\n- Compile supported source files to native executables.\n- Use automatic updates with a bundled standalone updater.\n- Prepare GitHub bug reports with `acai bugreport`.\n- Use `#` line comments and `/* ... */` block comments.\n\n## Run\n\n```powershell\nacai demo/example.acai\n```\n\n## Compile\n\n```powershell\nacai compile demo/native-compiler.acai\n```\n\nThe native backend has its own supported feature set. Use the interpreter for language features that are not supported by native compilation.\n\n## Update\n\n```powershell\nacai update\n```\n\nIf no channel is specified, Acai uses the channel implied by `metadata/VERSION`. The stable and beta channels can also be selected explicitly:\n\n```powershell\nacai update --channel stable\nacai update --channel beta\n```\n\n## Navigation\n\n- [Updating Acai](../installing/updating.md)\n- [Changelog](changelog.md)\n- [Tutorial](../tutorial/introduction.md)\n"
+    },
+    {
+      "path": "docs/whatsnew/changelog.md",
+      "category": "whatsnew",
+      "title": "Acai Changelog",
+      "content": "# Acai Changelog\n\nThis changelog records Acai releases in reverse chronological order.\n\n## Version 1.0.0\n\n- Acai is now available as the v1.0.0 stable release.\n- Native compilation produces PE executables on Windows and ELF executables on Linux.\n- Added the standalone updater helper and automatic channel inference from `metadata/VERSION`.\n- Added `acai bugreport` for preparing GitHub issue reports.\n- Added `#` and `/* ... */` comments.\n\n## Version 0.2.0-beta.1 (beta)\n\n- Introduced a secure updater and fresh-install workflow for channel-based installs (`stable` / `beta`).\n- Added staged patch application and binary assembly to safely update running executables.\n- Added `upgrade-matrix.txt` support: plain `key=value` manifests for chained patches and channel tags.\n- Platform-aware installers/extractors: Windows `.exe`, Linux `.tar.gz` are supported for fresh installs.\n- Improvements: `metadata/VERSION` is now used as the single source of truth for local versioning; docs updated with upgrade instructions.\n\n### Notes (beta)\n\n- This is a beta release. Installer flows may require elevation on some platforms; test in a safe environment first.\n- If you publish patch deltas (bsdiff), ensure a compatible patch tool/package is available for the updater to apply them.\n\n## Navigation\n\n- [Acai 1.0.0](1.0.0.md)\n- [What's New](main.md)\n- [Contents](../contents.md)\n\n## Notes\n\nThe changelog is kept short and focused on the latest feature set.\n"
+    },
+    {
+      "path": "docs/whatsnew/main.md",
+      "category": "whatsnew",
+      "title": "What's New in Acai",
+      "content": "# What's New in Acai\n\nAcai 1.0.0 is the first stable release.\n\n## Highlights\n\n- Native compilation to platform executables.\n- Standalone updater with automatic stable/beta channel inference.\n- `acai bugreport` for preparing GitHub issue reports.\n- `#` line comments and `/* ... */` block comments.\n- Continued support for functions, classes, imports, loops, and string interpolation.\n\n## Learn more\n\n- [Acai 1.0.0](1.0.0.md)\n- [Changelog](changelog.md)\n- [Version 0.2.0-beta.1](0.2.0-beta.1.md)\n- [Version 0.1](0.1.md)\n- [Tutorial](../tutorial/introduction.md)\n"
+    }
+  ]
+}
