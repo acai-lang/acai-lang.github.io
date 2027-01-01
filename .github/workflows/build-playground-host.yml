@@ -1,0 +1,45 @@
+name: Build playground WebAssembly host
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - playground-app/**
+      - playground/runtimes/**
+      - scripts/generate_playground_registry.py
+      - .github/workflows/build-playground-host.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-playground-host
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Publish static WebAssembly host
+        run: |
+          dotnet publish playground-app/Acai.Playground.Web.csproj --configuration Release --output artifacts/playground
+          mkdir -p playground
+          rsync -a --delete --exclude='/runtimes/' artifacts/playground/wwwroot/ playground/
+      - name: Commit runtime assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playground
+          if git diff --cached --quiet -- playground; then
+            echo "Playground runtime is unchanged."
+          else
+            git commit -m "Build Acai playground WebAssembly host"
+            git push
+          fi

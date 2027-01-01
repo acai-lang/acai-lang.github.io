@@ -8,6 +8,8 @@ The community discussions page at `discussions.html` shows published discussions
 
 The documentation page at `documentation.html` mirrors Markdown files from the language repository's `docs/` directory, groups them by folder, and renders the Markdown directly in the browser. The `Update community content` GitHub Actions workflow refreshes both data files every six hours and after site changes; it can also be run manually from the Actions tab.
 
+The browser playground at `playground/` runs the selected release in WebAssembly. Its host is built from `playground-app/`; each versioned runtime is generated from that release's lexer and token source, using the sandboxed parser and release assets published by the language repository.
+
 ## Local preview
 
 Open `index.html` or `discussions.html` in a browser, or serve this directory with any static web server. The downloads page needs an internet connection to fetch releases from GitHub.

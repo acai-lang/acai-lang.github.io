@@ -228,7 +228,7 @@ h2 { margin-bottom: 0; font: 700 26px/1.25 var(--display); letter-spacing: -1px;
 @media (max-width: 420px) {
   .site-header, main, .site-footer { width: calc(100% - 32px); }
   .brand { font-size: 21px; }
-  nav { gap: 13px; }
+  nav { gap: 10px; flex-wrap: wrap; }
   .hero { padding-top: 54px; }
   .section-heading { gap: 12px; }
   .section-note { max-width: 125px; font-size: 10px; }

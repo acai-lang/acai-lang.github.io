@@ -1,0 +1,269 @@
+@page "/"
+@using System.Text
+@using System.Text.Json
+@using System.Text.Json.Serialization
+@inject HttpClient Http
+
+<PageTitle>Acai Playground</PageTitle>
+
+<header class="site-header">
+    <a class="brand" href="/" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+        <a href="/#downloads">Downloads</a>
+        <a href="/discussions.html">Discussions</a>
+        <a href="/documentation.html">Docs</a>
+        <a href="/playground/" aria-current="page">Playground</a>
+        <a href="https://github.com/acai-lang/acai-language" target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>
+    </nav>
+</header>
+
+<main class="playground-main">
+    <section class="playground-hero">
+        <div>
+            <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> YOUR BROWSER IS THE PLAYGROUND</p>
+            <h1>Write a little.<br><span>Run a lot.</span></h1>
+            <p class="hero-description">Try Acai right here. Pick a release, write a program, and run it privately in your browser.</p>
+        </div>
+        <span class="wasm-badge"><span aria-hidden="true">◇</span> WebAssembly sandbox</span>
+    </section>
+
+    <section class="playground-workspace" aria-label="Acai code playground">
+        <div class="playground-toolbar">
+            <label for="release-select">RUNTIME VERSION</label>
+            <select id="release-select" @bind="selectedTag" @bind:after="OnVersionChanged" disabled="@(!releasesLoaded)">
+                @if (!releasesLoaded)
+                {
+                    <option value="">Loading releases…</option>
+                }
+                @foreach (var release in releases)
+                {
+                    <option value="@release.TagName">@release.TagName@(release.Prerelease ? " · Preview" : "")</option>
+                }
+            </select>
+            <span class="toolbar-separator"></span>
+            <span class="runtime-note">@SelectedRuntimeLabel</span>
+            <a class="github-release-link" href="@SelectedReleaseUrl" target="_blank" rel="noreferrer">Release ↗</a>
+        </div>
+
+        @if (!string.IsNullOrEmpty(loadError))
+        {
+            <p class="playground-alert" role="alert">@loadError <button type="button" @onclick="LoadReleases">Retry</button></p>
+        }
+        else if (releasesLoaded && selectedRelease is null)
+        {
+            <p class="playground-alert" role="alert">No releases were found. <a href="https://github.com/acai-lang/acai-language/releases">Browse releases on GitHub ↗</a></p>
+        }
+        else if (releasesLoaded && RuntimeAsset is null)
+        {
+            <p class="playground-notice" role="status">This release doesn’t have a browser runtime yet. Choose another version or download this release from GitHub.</p>
+        }
+
+        <div class="playground-editors">
+            <section class="editor-panel" aria-labelledby="source-title">
+                <div class="panel-heading">
+                    <label id="source-title" for="source-code">SOURCE</label>
+                    <div class="editor-actions">
+                        <span class="file-extension">.acai</span>
+                        <label class="upload-label" for="source-file">Open file</label>
+                        <InputFile id="source-file" class="file-input" accept=".acai,text/plain" OnChange="LoadFile" />
+                    </div>
+                </div>
+                <textarea id="source-code" class="code-editor" @bind="sourceCode" @bind:event="oninput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Acai source code"></textarea>
+            </section>
+            <section class="editor-panel input-panel" aria-labelledby="stdin-title">
+                <div class="panel-heading">
+                    <label id="stdin-title" for="stdin">PROGRAM INPUT <span class="optional-label">OPTIONAL</span></label>
+                    <span class="input-hint">One line per `input()` call</span>
+                </div>
+                <textarea id="stdin" class="stdin-editor" @bind="standardInput" @bind:event="oninput" spellcheck="false" placeholder="Type input for your program here…" aria-label="Program input"></textarea>
+            </section>
+        </div>
+
+        <div class="run-row">
+            <button class="run-button" type="button" @onclick="RunProgram" disabled="@(!canRun)">
+                <span aria-hidden="true">▶</span> @(isRunning ? "Running…" : "Run program")
+            </button>
+            <span class="run-hint">Runs locally in WebAssembly. Your code is not sent to a server.</span>
+        </div>
+
+        <section class="output-panel" aria-labelledby="output-title" aria-live="polite">
+            <div class="panel-heading">
+                <h2 id="output-title">OUTPUT</h2>
+                @if (!string.IsNullOrEmpty(programOutput) || !string.IsNullOrEmpty(runtimeError))
+                {
+                    <button class="clear-output" type="button" @onclick="ClearOutput">Clear</button>
+                }
+            </div>
+            <pre class="program-output"><code class="@(string.IsNullOrEmpty(runtimeError) ? "" : "output-error")">@(string.IsNullOrEmpty(runtimeError) ? (string.IsNullOrEmpty(programOutput) ? "Your program output will appear here." : programOutput) : $"{programOutput}{(string.IsNullOrEmpty(programOutput) ? "" : "\n")}{runtimeError}")</code></pre>
+        </section>
+        @if (!string.IsNullOrEmpty(fileError))
+        {
+            <p class="playground-alert" role="alert">@fileError</p>
+        }
+    </section>
+
+    <section class="playground-footnote">
+        <p><strong>Sandbox limits:</strong> programs stop after 50,000 statements or 128 nested calls. File imports and operating-system commands aren’t available in the browser.</p>
+        <a href="/documentation.html">Read the Acai docs <span aria-hidden="true">↗</span></a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand footer-brand" href="/" aria-label="Acai home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>acai<span class="brand-period">.</span></span>
+    </a>
+    <p>Made for curious minds. <a href="https://github.com/acai-lang/acai-language" target="_blank" rel="noreferrer">Open source on GitHub <span aria-hidden="true">↗</span></a></p>
+</footer>
+
+@code {
+    private const string ReleasesApi = "https://api.github.com/repos/acai-lang/acai-language/releases?per_page=100";
+    private const string RuntimeAssetName = "Acai.Playground.Runtime.dll";
+    private const int MaxSourceCharacters = 100_000;
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+    private static readonly string SampleCode = "set name to \"Acai\"\nshow \"Hello {name}!\"\n";
+    private List<ReleaseInfo> releases = [];
+    private string selectedTag = "";
+    private string sourceCode = SampleCode;
+    private string standardInput = "";
+    private string programOutput = "";
+    private string runtimeError = "";
+    private string loadError = "";
+    private string fileError = "";
+    private bool releasesLoaded;
+    private bool isRunning;
+
+    private ReleaseInfo? selectedRelease => releases.FirstOrDefault(release => release.TagName == selectedTag);
+    private ReleaseAsset? RuntimeAsset => selectedRelease?.Assets.FirstOrDefault(asset => asset.Name == RuntimeAssetName);
+    private bool canRun => !isRunning && RuntimeAsset is not null && !string.IsNullOrEmpty(sourceCode) && sourceCode.Length <= MaxSourceCharacters;
+    private string SelectedRuntimeLabel => RuntimeAsset is null ? "Runtime unavailable" : $"Browser runtime · {FormatSize(RuntimeAsset.Size)}";
+    private string SelectedReleaseUrl => selectedRelease?.HtmlUrl ?? "https://github.com/acai-lang/acai-language/releases";
+
+    protected override async Task OnInitializedAsync() => await LoadReleases();
+
+    private async Task LoadReleases()
+    {
+        loadError = "";
+        releasesLoaded = false;
+        try
+        {
+            releases = await Http.GetFromJsonAsync<List<ReleaseInfo>>(ReleasesApi, JsonOptions) ?? [];
+            selectedTag = releases.FirstOrDefault()?.TagName ?? "";
+            releasesLoaded = true;
+        }
+        catch (HttpRequestException exception)
+        {
+            loadError = $"Could not load releases from GitHub: {exception.Message}";
+        }
+        catch (JsonException exception)
+        {
+            loadError = $"GitHub returned an unexpected release list: {exception.Message}";
+        }
+    }
+
+    private Task OnVersionChanged()
+    {
+        ClearOutput();
+        return Task.CompletedTask;
+    }
+
+    private async Task LoadFile(InputFileChangeEventArgs args)
+    {
+        fileError = "";
+        var file = args.File;
+        if (!file.Name.EndsWith(".acai", StringComparison.OrdinalIgnoreCase))
+        {
+            fileError = "Choose a file with the .acai extension.";
+            return;
+        }
+        if (file.Size > MaxSourceCharacters * 4L)
+        {
+            fileError = "The selected file is too large. Keep playground source files under 400 KB.";
+            return;
+        }
+
+        try
+        {
+            await using var stream = file.OpenReadStream(MaxSourceCharacters * 4L);
+            using var reader = new StreamReader(stream);
+            var content = await reader.ReadToEndAsync();
+            if (content.Length > MaxSourceCharacters)
+            {
+                fileError = "The selected file is too large. Keep source files under 100,000 characters.";
+                return;
+            }
+            sourceCode = content;
+            ClearOutput();
+        }
+        catch (IOException exception)
+        {
+            fileError = $"Could not read the selected file: {exception.Message}";
+        }
+    }
+
+    private async Task RunProgram()
+    {
+        var asset = RuntimeAsset;
+        if (asset is null) return;
+        if (sourceCode.Length > MaxSourceCharacters)
+        {
+            runtimeError = $"Source is over the {MaxSourceCharacters:N0}-character limit.";
+            return;
+        }
+
+        isRunning = true;
+        ClearOutput();
+        await Task.Yield();
+        try
+        {
+            var result = RuntimeRegistry.Run(selectedTag, sourceCode, standardInput);
+            var resultParts = result.Split('.', 2);
+            if (resultParts.Length != 2)
+                throw new InvalidOperationException("The Acai runtime returned an invalid result.");
+            programOutput = Encoding.UTF8.GetString(Convert.FromBase64String(resultParts[0]));
+            runtimeError = Encoding.UTF8.GetString(Convert.FromBase64String(resultParts[1]));
+        }
+        catch (HttpRequestException exception)
+        {
+            runtimeError = $"Could not download this release’s browser runtime: {exception.Message}";
+        }
+        catch (Exception exception)
+        {
+            runtimeError = $"Could not run this Acai program: {exception.Message}";
+        }
+        finally
+        {
+            isRunning = false;
+        }
+    }
+
+    private void ClearOutput()
+    {
+        programOutput = "";
+        runtimeError = "";
+    }
+
+    private static string FormatSize(long bytes)
+    {
+        var megabytes = bytes / 1024d / 1024d;
+        return megabytes >= 1 ? $"{megabytes:0.#} MB" : $"{bytes / 1024d:0.#} KB";
+    }
+
+    private sealed class ReleaseInfo
+    {
+        [JsonPropertyName("tag_name")] public string TagName { get; set; } = "";
+        [JsonPropertyName("html_url")] public string HtmlUrl { get; set; } = "";
+        [JsonPropertyName("prerelease")] public bool Prerelease { get; set; }
+        [JsonPropertyName("assets")] public List<ReleaseAsset> Assets { get; set; } = [];
+    }
+
+    private sealed class ReleaseAsset
+    {
+        [JsonPropertyName("name")] public string Name { get; set; } = "";
+        [JsonPropertyName("size")] public long Size { get; set; }
+        [JsonPropertyName("browser_download_url")] public string BrowserDownloadUrl { get; set; } = "";
+    }
+}
